@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="8.0.11" />
+    <!-- Polly v7 (used by AddPolicyHandler) and Polly.Core v8 (used by AddStandardResilienceHandler) both define
+         Polly.Timeout.TimeoutRejectedException. The alias lets one project use both. -->
+    <PackageReference Include="Polly" Version="7.2.4" Aliases="PollyV7" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="8.10.0" />
+  </ItemGroup>
+
+</Project>

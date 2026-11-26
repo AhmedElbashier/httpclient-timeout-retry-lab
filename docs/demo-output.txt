@@ -1,0 +1,21 @@
+Upstream: attempt 1 hangs (30 s), attempt 2+ returns 200 immediately.
+Budget: total 2000 ms, per-attempt 500 ms (C, D), 3 retries, base delay 200 ms
+Runtime: .NET 8.0.34 on Debian GNU/Linux 13 (trixie) (X64)
+
+Scenario                               Outcome                    Attempts   Elapsed
+------------------------------------------------------------------------------------
+A: HttpClient.Timeout + retry          TaskCanceledException             1    2006 ms
+B: timeout policy OUTSIDE retry        TimeoutRejectedException          1    2000 ms
+C: retry OUTSIDE per-attempt timeout   200 OK                            2     705 ms
+D: AddStandardResilienceHandler        200 OK                            2     742 ms
+
+A: HttpClient.Timeout + retry
+  attempt 1: started t=68ms, cancelled t=2057ms
+B: timeout policy OUTSIDE retry
+  attempt 1: started t=4ms, cancelled t=2001ms
+C: retry OUTSIDE per-attempt timeout
+  attempt 1: started t=1ms, cancelled t=501ms
+  attempt 2: started t=703ms, 200 OK t=703ms
+D: AddStandardResilienceHandler
+  attempt 1: started t=57ms, cancelled t=555ms
+  attempt 2: started t=775ms, 200 OK t=775ms
