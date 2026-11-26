@@ -43,7 +43,7 @@ Note: `Microsoft.Extensions.Http.Polly` (Polly v7) and `Microsoft.Extensions.Htt
 
 ## Links
 
-- Article: (dev.to link added after publish)
+- Article: https://dev.to/ahmedhex/your-httpclient-retry-policy-probably-never-retried-a-hung-request-8a4
 - Author: [Ahmed Elbashier](https://github.com/AhmedElbashier) · [portfolio](https://ahmedelbashier-portfolio.netlify.app/)
 
 MIT licensed.
