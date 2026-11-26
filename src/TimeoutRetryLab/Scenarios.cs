@@ -42,6 +42,15 @@ public static class Scenarios
         b.AddPolicyHandler(Retry(alsoRetryTimeouts: true));
     }
 
+    // A2: "just retry TaskCanceledException too". Does not help: the token HttpClient passed down is already cancelled.
+    public static void ClientTimeoutPlusRetryOnCancellation(IHttpClientBuilder b)
+    {
+        b.ConfigureHttpClient(c => c.Timeout = TotalBudget);
+        b.AddPolicyHandler(HttpPolicyExtensions.HandleTransientHttpError()
+            .Or<TaskCanceledException>()
+            .WaitAndRetryAsync(RetryCount, attempt => TimeSpan.FromMilliseconds(BaseDelay.TotalMilliseconds * Math.Pow(2, attempt - 1))));
+    }
+
     // B: handlers run in registration order, outermost first. Timeout registered first = one timeout for all attempts.
     public static void TimeoutOutsideRetry(IHttpClientBuilder b)
     {

@@ -7,6 +7,7 @@ Same fake upstream in every scenario: attempt 1 hangs, attempt 2 answers `200` i
 | Scenario | Wiring | Result on my run |
 |---|---|---|
 | A | `HttpClient.Timeout = 2s` + `AddPolicyHandler(retry)` | `TaskCanceledException`, 1 attempt, ~2006 ms |
+| A2 (test only) | same as A, retry also handles `TaskCanceledException` | still `TaskCanceledException`, 1 attempt (see tests) |
 | B | `AddPolicyHandler(timeout 2s)` **then** `AddPolicyHandler(retry)` | `TimeoutRejectedException`, 1 attempt, ~2000 ms |
 | C | `AddPolicyHandler(retry)` **then** `AddPolicyHandler(timeout 500ms)`, `HttpClient.Timeout = 2s` | `200 OK`, 2 attempts, ~705 ms |
 | D | `AddStandardResilienceHandler` (`AttemptTimeout` 500 ms, `TotalRequestTimeout` 2 s) | `200 OK`, 2 attempts, ~742 ms |
@@ -20,7 +21,7 @@ Numbers are from one run on a Linux x64 dev box (.NET 8.0.34); see [`docs/demo-o
 Requires the .NET 8 SDK.
 
 ```bash
-dotnet test -c Release                                # 6 xUnit tests
+dotnet test -c Release                                # 7 xUnit tests
 dotnet run -c Release --project src/TimeoutRetryLab.Demo
 ```
 

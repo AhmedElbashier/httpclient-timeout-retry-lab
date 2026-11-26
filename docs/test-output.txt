@@ -10,17 +10,18 @@ A total of 1 test files matched the specified pattern.
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)
 [xUnit.net 00:00:00.05]   Discovering: TimeoutRetryLab.Tests
 [xUnit.net 00:00:00.07]   Discovered:  TimeoutRetryLab.Tests
-[xUnit.net 00:00:00.08]   Starting:    TimeoutRetryLab.Tests
-  Passed TimeoutRetryLab.Tests.TimeoutPlacementTests.D_Standard_resilience_handler_recovers_on_second_attempt [820 ms]
+[xUnit.net 00:00:00.07]   Starting:    TimeoutRetryLab.Tests
+  Passed TimeoutRetryLab.Tests.TimeoutPlacementTests.D_Standard_resilience_handler_recovers_on_second_attempt [829 ms]
+  Passed TimeoutRetryLab.Tests.TimeoutPlacementTests.A2_Retrying_TaskCanceledException_still_gets_one_attempt [2 s]
   Passed TimeoutRetryLab.Tests.TimeoutPlacementTests.B_Timeout_policy_registered_before_retry_is_a_total_timeout [2 s]
   Passed TimeoutRetryLab.Tests.TimeoutPlacementTests.D_Upstream_that_always_hangs_stops_at_TotalRequestTimeout [2 s]
-  Passed TimeoutRetryLab.Tests.TimeoutPlacementTests.C_Per_attempt_timeout_inside_retry_recovers_on_second_attempt [700 ms]
+  Passed TimeoutRetryLab.Tests.TimeoutPlacementTests.C_Per_attempt_timeout_inside_retry_recovers_on_second_attempt [703 ms]
   Passed TimeoutRetryLab.Tests.TimeoutPlacementTests.A_HttpClientTimeout_cancels_the_retry_loop_after_one_attempt [2 s]
-[xUnit.net 00:00:09.66]   Finished:    TimeoutRetryLab.Tests
+[xUnit.net 00:00:11.69]   Finished:    TimeoutRetryLab.Tests
   Passed TimeoutRetryLab.Tests.TimeoutPlacementTests.C_Upstream_that_always_hangs_still_respects_the_total_budget [2 s]
 
 Test Run Successful.
-Total tests: 6
-     Passed: 6
- Total time: 10.0171 Seconds
+Total tests: 7
+     Passed: 7
+ Total time: 12.0547 Seconds
 VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

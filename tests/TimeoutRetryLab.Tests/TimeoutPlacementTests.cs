@@ -14,6 +14,15 @@ public class TimeoutPlacementTests
     }
 
     [Fact]
+    public async Task A2_Retrying_TaskCanceledException_still_gets_one_attempt()
+    {
+        var r = await ScenarioRunner.RunAsync("A2", Scenarios.ClientTimeoutPlusRetryOnCancellation);
+        Assert.Equal(1, r.Attempts);
+        Assert.Equal(nameof(TaskCanceledException), r.Outcome);
+        Assert.InRange(r.ElapsedMs, 1900, 4000);
+    }
+
+    [Fact]
     public async Task B_Timeout_policy_registered_before_retry_is_a_total_timeout()
     {
         var r = await ScenarioRunner.RunAsync("B", Scenarios.TimeoutOutsideRetry);
